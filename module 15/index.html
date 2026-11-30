@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 15 - Events & Form Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-100 min-h-screen p-6">
+  <div class="max-w-md mx-auto space-y-8">
+    <!-- Tasks 1 & 2: Registration Form with Confirm Password & Show/Hide Toggle -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+      <h2 class="text-xl font-bold mb-4">Account Registration</h2>
+      <form id="regForm" class="space-y-3" novalidate>
+        <div>
+          <label for="userName" class="block text-sm font-medium">Full Name</label>
+          <input id="userName" type="text" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="userEmail" class="block text-sm font-medium">Email</label>
+          <input id="userEmail" type="email" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="userPass" class="block text-sm font-medium">Password</label>
+          <input id="userPass" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="confirmPass" class="block text-sm font-medium">Confirm Password</label>
+          <input id="confirmPass" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <label class="flex items-center gap-2 text-sm text-stone-600 cursor-pointer">
+          <input id="showPassCheck" type="checkbox" />
+          Show Passwords
+        </label>
+        <button type="submit" class="w-full bg-sky-600 text-white py-2 rounded-lg font-medium">
+          Create Account
+        </button>
+        <p id="statusText" role="status" class="text-sm font-medium"></p>
+      </form>
+    </section>
+
+    <!-- Task 3: Event Delegation on Button List -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+      <h2 class="text-xl font-bold mb-3">Delegated Button Group</h2>
+      <div id="btnGroup" class="flex flex-wrap gap-2">
+        <button data-item="MongoDB" class="border px-3 py-1.5 rounded-lg hover:bg-stone-100">MongoDB</button>
+        <button data-item="Express" class="border px-3 py-1.5 rounded-lg hover:bg-stone-100">Express</button>
+        <button data-item="React" class="border px-3 py-1.5 rounded-lg hover:bg-stone-100">React</button>
+        <button data-item="Node.js" class="border px-3 py-1.5 rounded-lg hover:bg-stone-100">Node.js</button>
+      </div>
+      <p id="selectedLabel" class="text-sm text-stone-600 mt-3">Select a stack component above.</p>
+    </section>
+  </div>
+
+  <script>
+    const regForm = document.getElementById("regForm");
+    const userPass = document.getElementById("userPass");
+    const confirmPass = document.getElementById("confirmPass");
+    const showPassCheck = document.getElementById("showPassCheck");
+    const statusText = document.getElementById("statusText");
+
+    // Task 2: Show or hide passwords
+    showPassCheck.addEventListener("change", () => {
+      const inputType = showPassCheck.checked ? "text" : "password";
+      userPass.type = inputType;
+      confirmPass.type = inputType;
+    });
+
+    // Task 1: Validate fields & confirm password match
+    regForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("userName").value.trim();
+      const emailVal = document.getElementById("userEmail").value.trim();
+      const passVal = userPass.value;
+      const confirmVal = confirmPass.value;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (nameVal.length < 3) {
+        statusText.textContent = "Name must contain at least 3 characters.";
+        statusText.className = "text-sm font-medium text-red-600";
+      } else if (!emailPattern.test(emailVal)) {
+        statusText.textContent = "Enter a valid email address.";
+        statusText.className = "text-sm font-medium text-red-600";
+      } else if (passVal.length < 8) {
+        statusText.textContent = "Password must be at least 8 characters long.";
+        statusText.className = "text-sm font-medium text-red-600";
+      } else if (passVal !== confirmVal) {
+        statusText.textContent = "Password and Confirm Password must match.";
+        statusText.className = "text-sm font-medium text-red-600";
+      } else {
+        statusText.textContent = "Registration verified successfully!";
+        statusText.className = "text-sm font-medium text-emerald-600";
+        regForm.reset();
+      }
+    });
+
+    // Task 3: Single delegated click listener
+    const btnGroup = document.getElementById("btnGroup");
+    const selectedLabel = document.getElementById("selectedLabel");
+
+    btnGroup.addEventListener("click", (e) => {
+      const targetBtn = e.target.closest("button");
+      if (!targetBtn) return;
+      selectedLabel.textContent = `Active MERN Layer: ${targetBtn.dataset.item}`;
+    });
+  </script>
+</body>
+</html>
