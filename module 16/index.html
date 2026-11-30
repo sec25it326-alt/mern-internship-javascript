@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 16 - Browser Storage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="appBody" class="min-h-screen p-6 transition-colors">
+  <div class="max-w-md mx-auto space-y-6 border rounded-xl p-6">
+    <!-- Task 1: Persistent Theme Selector -->
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold">Storage Preferences</h1>
+      <select id="themePicker" class="border rounded-lg px-3 py-1.5 text-slate-900">
+        <option value="light">Light Mode</option>
+        <option value="dark">Dark Mode</option>
+      </select>
+    </div>
+
+    <!-- Task 2: Page Visit Counter -->
+    <p id="visitCountText" class="text-sm font-medium"></p>
+
+    <!-- Task 3: Preserve Form Values in sessionStorage -->
+    <form class="space-y-3">
+      <h2 class="font-semibold">Session Auto-Save Form</h2>
+      <input
+        id="subjectInput"
+        type="text"
+        placeholder="Subject (stored in sessionStorage)"
+        class="w-full border rounded-lg p-2 text-slate-900"
+      />
+      <textarea
+        id="detailsInput"
+        rows="4"
+        placeholder="Draft details (survives page reload until tab closes)..."
+        class="w-full border rounded-lg p-2 text-slate-900"
+      ></textarea>
+    </form>
+  </div>
+
+  <script>
+    // Task 1: Save and apply theme via localStorage
+    const appBody = document.getElementById("appBody");
+    const themePicker = document.getElementById("themePicker");
+
+    function updateTheme(mode) {
+      if (mode === "dark") {
+        appBody.className = "min-h-screen p-6 bg-slate-900 text-slate-100 transition-colors";
+      } else {
+        appBody.className = "min-h-screen p-6 bg-stone-50 text-stone-900 transition-colors";
+      }
+    }
+
+    const storedTheme = localStorage.getItem("karthi_theme") || "light";
+    themePicker.value = storedTheme;
+    updateTheme(storedTheme);
+
+    themePicker.addEventListener("change", () => {
+      localStorage.setItem("karthi_theme", themePicker.value);
+      updateTheme(themePicker.value);
+    });
+
+    // Task 2: Page visit counter in localStorage
+    let visitTotal = Number(localStorage.getItem("karthi_visits") || 0) + 1;
+    localStorage.setItem("karthi_visits", visitTotal);
+    document.getElementById("visitCountText").textContent = `Total visits from this browser: ${visitTotal}`;
+
+    // Task 3: Preserve form inputs in sessionStorage
+    const subjectInput = document.getElementById("subjectInput");
+    const detailsInput = document.getElementById("detailsInput");
+
+    subjectInput.value = sessionStorage.getItem("karthi_subject") || "";
+    detailsInput.value = sessionStorage.getItem("karthi_details") || "";
+
+    subjectInput.addEventListener("input", () => {
+      sessionStorage.setItem("karthi_subject", subjectInput.value);
+    });
+
+    detailsInput.addEventListener("input", () => {
+      sessionStorage.setItem("karthi_details", detailsInput.value);
+    });
+  </script>
+</body>
+</html>
