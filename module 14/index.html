@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 14 - DOM Manipulation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="docBody" class="bg-stone-50 text-stone-900 min-h-screen p-6 transition-colors">
+  <div class="max-w-2xl mx-auto space-y-8">
+    <!-- Task 1: Theme Toggle -->
+    <section class="border border-stone-300 rounded-xl p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">1. Dark / Light Mode</h2>
+        <button id="modeToggleBtn" class="bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Switch Theme
+        </button>
+      </div>
+    </section>
+
+    <!-- Task 2: Live Character Count -->
+    <section class="border border-stone-300 rounded-xl p-5 space-y-2">
+      <h2 class="text-xl font-bold">2. Live Character Counter</h2>
+      <textarea
+        id="noteArea"
+        rows="3"
+        placeholder="Start typing your message..."
+        class="w-full border border-stone-300 rounded-lg p-3 text-stone-900"
+      ></textarea>
+      <p id="counterLabel" class="text-sm opacity-80">Characters typed: 0</p>
+    </section>
+
+    <!-- Task 3: Render Products as Tailwind Cards -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">3. Featured Gadgets</h2>
+      <div id="catalogContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+  </div>
+
+  <script>
+    // Task 1: Toggle dark/light theme
+    const docBody = document.getElementById("docBody");
+    const modeToggleBtn = document.getElementById("modeToggleBtn");
+
+    modeToggleBtn.addEventListener("click", () => {
+      docBody.classList.toggle("bg-stone-50");
+      docBody.classList.toggle("text-stone-900");
+      docBody.classList.toggle("bg-stone-900");
+      docBody.classList.toggle("text-stone-100");
+    });
+
+    // Task 2: Live character count
+    const noteArea = document.getElementById("noteArea");
+    const counterLabel = document.getElementById("counterLabel");
+
+    noteArea.addEventListener("input", () => {
+      counterLabel.textContent = `Characters typed: ${noteArea.value.length}`;
+    });
+
+    // Task 3: Render array of products as Tailwind cards
+    const gadgets = [
+      { title: "Wireless Mouse", price: "₹1,499", category: "Accessories" },
+      { title: "Noise-Cancelling Headphones", price: "₹5,999", category: "Audio" },
+      { title: "Portable SSD 1TB", price: "₹7,499", category: "Storage" }
+    ];
+
+    const catalogContainer = document.getElementById("catalogContainer");
+    gadgets.forEach((product) => {
+      const card = document.createElement("div");
+      card.className = "border border-stone-300 rounded-xl p-4 shadow-sm";
+
+      const cat = document.createElement("span");
+      cat.className = "text-xs font-semibold uppercase text-sky-600";
+      cat.textContent = product.category;
+
+      const name = document.createElement("h3");
+      name.className = "font-bold text-base mt-1";
+      name.textContent = product.title;
+
+      const cost = document.createElement("p");
+      cost.className = "text-sm mt-2 opacity-80";
+      cost.textContent = product.price;
+
+      card.append(cat, name, cost);
+      catalogContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
